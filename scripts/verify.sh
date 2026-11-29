@@ -21,6 +21,9 @@ for f in src/levels/*.json; do
   node tools/botplay.mjs --level $L --seeds 1,2,3,4,5 | tail -1 || true
 done
 
+echo "== menu click-through =="
+node tools/menu-smoke.mjs
+
 if curl -sf -o /dev/null http://127.0.0.1:4880/; then
   echo "== tracker :4880 ok =="
 else

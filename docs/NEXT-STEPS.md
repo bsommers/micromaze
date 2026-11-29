@@ -6,8 +6,9 @@ Factory promotion is landed (game-factory branch `multilang`, 316/316 tests):
 - Scaffolds drop the 7 `test/lib` tests that read factory-root `spec/` (213 tests pass in a fresh scaffold).
 - pixbuf-web adapter exports px32 variants and per-frame PNGs. MicroMaze `scripts/verify.sh` loops over levels.
 
+- `tools/menu-smoke.mjs` (run by verify.sh) clicks through main, Controls, Options, Scores, and the level picker (difficulty/size), strict on console errors.
+
 ## Still open
 - Character lore stays in `tools/export-characters.mjs` (game-specific; no generic convention yet).
-- Menu smoke covered only main view; Controls/Options/Scores/level picker not clicked through.
 - draw.io files are only XML-parsed; "Node 22+" in running.md is a guess; touch can't throw Bawlz.
 - gtadrop botplay clears 3/5 at medium (informational in verify.sh).
