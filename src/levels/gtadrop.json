@@ -1,6 +1,6 @@
 {
  "id": "gtadrop",
- "name": "GTA DROP DAY \u2014 Midnight Launch",
+ "name": "GTA DROP DAY — Midnight Launch",
  "version": 1,
  "tiles": [
   "##########################",
@@ -32,7 +32,7 @@
  "registers": [
   {
    "id": "r1",
-   "x": 136,
+   "x": 88,
    "y": 200,
    "hp": 160
   },
@@ -44,7 +44,7 @@
   },
   {
    "id": "r3",
-   "x": 264,
+   "x": 312,
    "y": 200,
    "hp": 160
   }
