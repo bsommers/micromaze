@@ -11,4 +11,4 @@ Factory promotion is landed (game-factory branch `multilang`, 316/316 tests):
 ## Still open
 - Character lore stays in `tools/export-characters.mjs` (game-specific; no generic convention yet).
 - draw.io files are only XML-parsed; "Node 22+" in running.md is a guess; touch can't throw Bawlz.
-- gtadrop botplay clears 3/5 at medium (informational in verify.sh).
+- gtadrop was 10/20 at medium because registers were 112px apart and the bot (guards at their midpoint) never reached the outer ones; tightened to x=136/200/264 → 34/40 over seeds 1-40. Bot still only guards the midpoint; wide layouts will show this again.
