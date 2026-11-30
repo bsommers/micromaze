@@ -83,3 +83,12 @@ body.crt #stage::after {
   background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.18) 0, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
 }
 #startmenu .diffrow { display: flex; gap: 6px; justify-content: center; }
+
+/* on-screen Bawlz throw button (created by src/ui/touch.js on touch devices only) */
+#touch-throw {
+  position: fixed; right: 4vmin; top: 4vmin; z-index: 5;
+  width: 22vmin; height: 22vmin; max-width: 120px; max-height: 120px; border-radius: 50%;
+  font: bold 14px monospace; color: #fff; background: rgba(255, 140, 0, 0.55); border: 2px solid #fff8;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+#touch-throw:active { background: rgba(255, 140, 0, 0.85); }

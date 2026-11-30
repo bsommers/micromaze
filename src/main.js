@@ -109,8 +109,8 @@ async function boot() {
     camera.update();
     let inp = input.sample(game.player);
     const t = touch.sample();
-    if (t.active || t.mx || t.my || t.fire) {
-      inp = { ...inp, mx: t.mx || inp.mx, my: t.my || inp.my, fire: inp.fire || t.fire };
+    if (t.active || t.mx || t.my || t.fire || t.throwPressed) {
+      inp = { ...inp, mx: t.mx || inp.mx, my: t.my || inp.my, fire: inp.fire || t.fire, throwPressed: inp.throwPressed || t.throwPressed };
     }
     if (autoBot) inp = autoBot.decide(game);
 
