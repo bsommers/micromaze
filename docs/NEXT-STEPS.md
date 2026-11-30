@@ -11,5 +11,5 @@ Factory promotion is landed (game-factory branch `multilang`, 316/316 tests):
 ## Still open
 - Character lore stays in `tools/export-characters.mjs` (game-specific; no generic convention yet).
 - draw.io files are only XML-parsed; "Node 22+" in running.md is a guess; touch can't throw Bawlz.
-- Bot (`src/sim/autopilot.js`) now guards the register under most threat and paths there via a per-register flow field (it used to push into shelves from the midpoint, which stalled gtadrop at ~50%). Seeds 1-40 at medium: gtadrop 40/40 (original wide layout restored), store01/backtoschool/blackfriday 40/40, gpuscalper 16/40 (was 17; still the hard level).
-- gpuscalper botplay is the remaining weak level (informational in verify.sh).
+- Bot (`src/sim/autopilot.js`) now guards the register under most threat and paths there via a per-register flow field (it used to push into shelves from the midpoint, which stalled gtadrop at ~50%). Seeds 1-40 at medium: gtadrop 40/40 (original wide layout restored), store01/backtoschool/blackfriday 40/40, gpuscalper 16/40 before tuning.
+- gpuscalper tuned (register hp 90→110, startAmmo 8→10, dropChance 0.3→0.4): 35/40 at medium; waves unchanged. Every level is now ≥80% botplay at medium.

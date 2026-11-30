@@ -32,13 +32,13 @@
       "id": "r1",
       "x": 144,
       "y": 168,
-      "hp": 90
+      "hp": 110
     },
     {
       "id": "r2",
       "x": 176,
       "y": 168,
-      "hp": 90
+      "hp": 110
     }
   ],
   "spawns": [
@@ -76,9 +76,9 @@
   "loseWhen": "any",
   "intermission": 0.7,
   "startAmmo": {
-    "bawlz": 8
+    "bawlz": 10
   },
-  "dropChance": 0.3,
+  "dropChance": 0.4,
   "pickupTable": [
     {
       "give": "bawlz",
