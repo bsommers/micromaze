@@ -21,6 +21,9 @@ for f in src/levels/*.json; do
   node tools/botplay.mjs --level $L --seeds 1,2,3,4,5 | tail -1 || true
 done
 
+echo "== lore =="
+node tools/validate-lore.mjs
+
 echo "== menu click-through =="
 node tools/menu-smoke.mjs
 

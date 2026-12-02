@@ -42,4 +42,10 @@ Health Pack: green cross, restores HP.
 - `assets/characters/library.json`: per character, `modes.px16|px32` give `sprites[]` (name, width, height, frame PNG paths), `sheet`, and `palette` (hex list). Also top-level `sheets`.
 - Frames are transparent RGBA PNGs named `<art name>_<frame>.png`; scale with nearest-neighbor only.
 - Regenerate with `node tools/export-characters.mjs` (byte-identical on rerun). `test/art/character-library.test.mjs` checks the library against the `ART` manifest and that every PNG exists.
-- To add a character: add art in both chars.js files and `ART` in defs.js, then add an entry to `CHARACTERS` in the exporter.
+- To add a character: add art in both chars.js files and `ART` in defs.js, then add an entry to `characters[]` in `src/lore/lore.json`.
+
+## Lore convention (`src/lore/lore.json`)
+Game-agnostic format `lore/v1`, shared with the game-factory scaffold. Data only; the game does not load it at runtime.
+- `world`: `title`, `tagline`, `setting`, `tone` (all required strings).
+- `characters[]`: `id` (`[a-z][a-z0-9_-]*`, unique), `name`, `role`, `description` (all required), `art[]` (ART manifest names the character owns, each owned by at most one character; `[]` for voice-only characters like Christopher).
+- `node tools/validate-lore.mjs` (run by `scripts/verify.sh`) checks the shape, that every `art` name exists in `ART`, and that no chars-module sprite is orphaned. `tools/export-characters.mjs` reads the same file for `library.json`.

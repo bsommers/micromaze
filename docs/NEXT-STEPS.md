@@ -9,7 +9,7 @@ Factory promotion is landed (game-factory branch `multilang`, 316/316 tests):
 - `tools/menu-smoke.mjs` (run by verify.sh) clicks through main, Controls, Options, Scores, and the level picker (difficulty/size), strict on console errors.
 
 ## Still open
-- Character lore stays in `tools/export-characters.mjs` (game-specific; no generic convention yet).
-- draw.io files are only XML-parsed; "Node 22+" in running.md is a guess.
+- Lore convention `lore/v1` (src/lore/lore.json + tools/validate-lore.mjs) landed; ported to game-factory scaffold + library adapter (see factory CHANGELOG).
+- draw.io files structurally validated (unique ids, edge endpoints, parents); Node 22+ confirmed as the floor (global WebSocket), tested on 24/26, 20 fails; `engines` added.
 - Bot (`src/sim/autopilot.js`) now guards the register under most threat and paths there via a per-register flow field (it used to push into shelves from the midpoint, which stalled gtadrop at ~50%). Seeds 1-40 at medium: gtadrop 40/40 (original wide layout restored), store01/backtoschool/blackfriday 40/40, gpuscalper 16/40 before tuning.
 - gpuscalper tuned (register hp 90→110, startAmmo 8→10, dropChance 0.3→0.4): 35/40 at medium; waves unchanged. Every level is now ≥80% botplay at medium.

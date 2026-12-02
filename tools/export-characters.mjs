@@ -8,6 +8,7 @@ import { encodePNG } from './sheet.mjs';
 import { ART } from '../src/core/defs.js';
 import { build as build16 } from '../src/art/px16/chars.js';
 import { build as build32 } from '../src/art/px32/chars.js';
+import { loadLore } from './validate-lore.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'assets/characters');
@@ -17,37 +18,9 @@ export const MODES = [
   { id: 'px32', mode: '32bit', scale: 2, build: build32 },
 ];
 
-/** Characters (roles) and the manifest art names each one owns. */
-export const CHARACTERS = [
-  {
-    id: 'scanner_tech', name: 'Scanner Tech', role: 'player', art: ['player_idle', 'player_run', 'player_down'],
-    description: 'Orange-tabby store tech with a price-scanner gun and a name tag nobody reads. Paid in exposure and employee-discount coupons, sworn to defend the registers from the micro-mice. Goes horizontal when overwhelmed, then gets yelled at to stand back up.',
-  },
-  {
-    id: 'christopher', name: 'Christopher', role: 'manager (voice only)', art: [],
-    description: 'The cruel, fictional floor manager. Never seen, only heard: watches the cameras, takes every lost register personally, and has never once said thank you. No sprite; appears as taunt banners.',
-  },
-  {
-    id: 'micro_mouse', name: 'Micro-Mouse', role: 'enemy (swarm)', art: ['mouse'],
-    description: 'Wireless, ergonomic, and hungry. Micro-mice pour out of the stockroom in waves to gnaw the checkout registers. Small, fast in numbers, two scans to clear.',
-  },
-  {
-    id: 'pete', name: 'Perring Parkway Pete', role: 'boss', art: ['pete'],
-    description: 'The big rat himself, boss of Perring Parkway and landlord of the clearance aisle. Dashes, spawns micro-mice on a timer, and gets meaner as his health drops. Squeaks at store boys.',
-  },
-  {
-    id: 'scanner_bolt', name: 'Scanner Bolt', role: 'projectile', art: ['projectile'],
-    description: 'The price-scanner beam: infinite ammo, one damage, zero returns accepted.',
-  },
-  {
-    id: 'bawlz_can', name: 'BAWLZ Can', role: 'grenade + pickup', art: ['grenade', 'pickup_bawlz'],
-    description: 'Parody energy-drink can, lobbed as a grenade for splash damage. Caffeinated, carbonated, not covered by the protection plan. The pickup frame restocks the can supply.',
-  },
-  {
-    id: 'hp_pack', name: 'Health Pack', role: 'pickup', art: ['pickup_hp'],
-    description: 'Green plus-sign first aid, restocked from the break room. Restores health; does not restore dignity.',
-  },
-];
+/** Characters (roles, lore, owned art names) come from src/lore/lore.json (convention: docs/CHARACTERS.md). */
+export const LORE = loadLore();
+export const CHARACTERS = LORE.characters;
 
 const hex2 = (n) => n.toString(16).padStart(2, '0');
 const mkdir = (p) => mkdirSync(p, { recursive: true });

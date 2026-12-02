@@ -33,7 +33,7 @@ Sprites are code, drawn into pixel buffers (see [guide-art-audio.md](guide-art-a
 1. Add an entry to the `ART` manifest in `src/core/defs.js` (`name`, `w`, `h`, `frames`, `module` such as `px16/chars`).
 2. Implement the same name in **both** `src/art/px16/<module>.js` and `src/art/px32/<module>.js` (the 32-bit pack is 2x). Missing names render as a tinted fallback box.
 3. Use it from `src/render/renderer.js` (`spriteName(e)` maps entity to art name).
-4. Add it to `CHARACTERS` in `tools/export-characters.mjs` if it is a character, then re-export (below).
+4. Add it to `characters[]` in `src/lore/lore.json` if it is a character (`node tools/validate-lore.mjs` checks it), then re-export (below).
 5. Preview: `node tools/make-sheets.mjs` (writes `out/previews/px16/*.png`), run `npm test` (`test/art/*`).
 
 ## Add SFX or music

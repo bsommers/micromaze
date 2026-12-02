@@ -1,6 +1,6 @@
 # Running MicroMaze
 
-Requirements: a modern browser to play; Node 22+ for tooling (`tools/shot.mjs` uses Node's built-in WebSocket), Google Chrome for screenshots. No `npm install` is needed (no dependencies).
+Requirements: a modern browser to play; Node 22+ for tooling (`tools/shot.mjs` uses Node's global `WebSocket`, unflagged since Node 22; checked on Node 24 and 26, fails on Node 20), Google Chrome for screenshots. No `npm install` is needed (no dependencies).
 
 ## Play
 
