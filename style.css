@@ -86,7 +86,7 @@ body.crt #stage::after {
 
 /* on-screen Bawlz throw button (created by src/ui/touch.js on touch devices only) */
 #touch-throw {
-  position: fixed; right: 4vmin; top: 4vmin; z-index: 5;
+  position: fixed; right: 4vmin; bottom: 4vmin; z-index: 5;
   width: 22vmin; height: 22vmin; max-width: 120px; max-height: 120px; border-radius: 50%;
   font: bold 14px monospace; color: #fff; background: rgba(255, 140, 0, 0.55); border: 2px solid #fff8;
   touch-action: none; user-select: none; -webkit-user-select: none;
